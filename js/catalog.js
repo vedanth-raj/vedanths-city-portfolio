@@ -22,6 +22,15 @@ export const FILTERS = [
 
 export const CATALOG = [
   {
+    id: 'pluto', featured: true, title: 'Pluto', cat: 'AI · voice assistant · new', f: ['ai'], year: '2026', repo: `${GH}/Pluto`, live: 'https://pluto.vedanthraj.dev',
+    one: 'My newest creation: a free, private voice assistant for Windows that actually does things.',
+    overview: 'Say "Hey Pluto" and talk normally. Pluto opens your apps, works in your own signed-in Chrome, reads your screen, remembers what matters and can build small apps from an idea. Speech stays on the PC, and it still works offline. Shipped as a one-file installer with its own website and control panel.',
+    how: ['faster-whisper turns speech into text on the PC (about 0.5 s on an NVIDIA GPU)', 'Google Gemini (the user\'s own free key) plans the task; offline, a local Ollama model (Qwen 3.5) sized to the PC takes over', 'It acts like a person would: Windows search to open apps, the user\'s Chrome for websites, another route if the first fails', 'Instant commands (volume, Wi-Fi, Bluetooth, windows) skip the AI and run in under a second', 'Kokoro speaks the answer locally, with feeling in its voice'],
+    highlights: ['Shipped: v1.2.3, free, Windows 10 and 11, no account', 'Private by design: audio never saved or uploaded, history stays on the PC', 'Safe by design: never types passwords or card numbers, asks before paying, publishing or deleting', 'Builds, tests and opens small apps from a spoken idea'],
+    stack: ['Python', 'faster-whisper', 'Kokoro TTS', 'Google Gemini', 'Ollama', 'Qwen 3.5', 'PowerShell', 'HTML / CSS / JS'],
+    role: 'Solo build: assistant, installer, control panel and website.',
+  },
+  {
     id: 'recipe', featured: true, title: 'AI Recipe Generator', cat: 'Cloud · GenAI', f: ['cloud', 'ai'], year: '2025',
     one: 'Serverless GenAI app that personalises recipes with Amazon Bedrock, across 7 AWS services.',
     overview: 'Users sign in, set their diet, cuisine and time, and get a recipe written for them. Everything runs on managed AWS services, defined as infrastructure-as-code, so it scales without servers to look after.',

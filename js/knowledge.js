@@ -83,6 +83,17 @@ export const ROLES = [
 /* ---------- projects ---------- */
 export const PROJECTS = [
   {
+    id: 'pluto',
+    name: 'Pluto',
+    live: 'https://pluto.vedanthraj.dev',
+    aliases: ['pluto', 'hey pluto', 'pluto ai', 'try pluto', 'pluto control', 'windows voice assistant', 'voice assistant for windows', 'laptop assistant', 'new creation', 'newest project', 'latest project'],
+    one: 'His newest creation: a free, private voice assistant for Windows. Say "Hey Pluto" and it opens apps, works in your own Chrome, reads your screen and can even build software from your ideas. Try it at pluto.vedanthraj.dev.',
+    how: 'Pluto listens locally with faster-whisper (about half a second on an NVIDIA GPU) and speaks with a local Kokoro voice, so audio never leaves the PC. Online it reasons with Google Gemini using the user\'s own free key; offline it switches to a local Ollama model (Qwen 3.5, sized to the PC\'s RAM and GPU). It drives Windows the way a person would: Windows search to open apps, the user\'s signed-in Chrome for websites, and another route when the first one fails. Instant commands (volume, Wi-Fi, Bluetooth, brightness, windows) skip the AI entirely. A one-file installer, PlutoSetup.exe, checks the hardware and installs everything it needs.',
+    stack: ['Python', 'faster-whisper (speech-to-text)', 'Kokoro (text-to-speech)', 'Google Gemini', 'Ollama · Qwen 3.5 (offline)', 'Windows automation', 'Chrome automation', 'PowerShell installer'],
+    impact: 'It is shipped and free to download (v1.2.3, Windows 10 and 11, no account needed), with a website, a desktop control panel (Pluto Control) and in-app updates.',
+    challenge: 'Trust was the hard part: Pluto never types passwords, codes or card numbers, asks before paying, buying, publishing or deleting, closes the mic during calls, and keeps history on the PC. Making it work offline meant picking the right local model for each laptop automatically.',
+  },
+  {
     id: 'recipe',
     name: 'AI Recipe Generator',
     aliases: ['recipe', 'recipes', 'ai recipe', 'recipe generator', 'recipe gen', 'recipe app', 'bedrock app', 'titan'],

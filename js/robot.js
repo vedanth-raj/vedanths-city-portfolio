@@ -16,7 +16,7 @@ import { createBrain, WELCOME } from './chat-brain.js';
 const ENDPOINT = (import.meta.env && import.meta.env.VITE_CHAT_ENDPOINT) || '';
 const ANCHORS = [[20, 90], [50, 48], [50, 92], [80, 90], [50, 9]]; // viewBox 100×124, by cursor index
 const TIPS = {
-  home: ['Psst… try the glowing button on the left: you can drive through Vedanth’s City!', 'What is Vedanth’s City?'],
+  home: ['Psst… see the glowing tab on the left? That’s Pluto, Vedanth’s new voice assistant. Try it!', 'What is Pluto?'],
   work: ['Want the 30-second version of any project? Try Face Auth.', 'How does Face Auth work?'],
   request: ['Fun fact: Bedrock is ~98% of this request’s time. Ask me why!', 'How does the Recipe Generator work?'],
   roles: ['Curious how one screen locks itself per role? Ask me!', 'Tell me about Smart Hospital'],

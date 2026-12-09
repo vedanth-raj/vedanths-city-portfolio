@@ -1,54 +1,34 @@
 /* ==========================================================================
-   "ENTER ANOTHER WORLD" · the glowing side button that opens game mode
-   (city.html, Vedanth's City). Clicking warps the page into a neon tunnel,
-   then loads the city. The city's code only downloads when it's opened.
+   "TRY PLUTO" · the glowing side tab + hero chip that point visitors to
+   Pluto, Vedanth's newest creation: a free voice assistant for Windows
+   (pluto.vedanthraj.dev). Opens in a new tab so the portfolio stays put.
+   (The old game mode, city.html, still exists but is no longer promoted.)
    ========================================================================== */
 
-const PAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 5.9A3 3 0 0 0 5.1 18c1 0 1.9-.5 2.5-1.3L9 15h6l1.4 1.7c.6.8 1.5 1.3 2.5 1.3a3 3 0 0 0 3-3.5l-.6-5.9A4 4 0 0 0 17.3 5Z"/></svg>';
+export const PLUTO_URL = 'https://pluto.vedanthraj.dev';
+
+// Pluto's mark: a soft gradient orb with a small sound wave
+const ORB = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pl-orb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd2a8"/><stop offset=".45" stop-color="#b48cff"/><stop offset="1" stop-color="#4f7bff"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#pl-orb)"/><path d="M8 12v0M10 10.2v3.6M12 8.6v6.8M14 10.2v3.6M16 12v0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 
 export function initPortal() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const btn = document.createElement('a');
-  btn.href = '/city.html';
+  btn.href = PLUTO_URL;
+  btn.target = '_blank';
+  btn.rel = 'noopener';
   btn.className = 'world-btn';
-  btn.setAttribute('aria-label', "Enter another world: drive through Vedanth's City, the game mode of this portfolio");
-  btn.innerHTML = `<span class="wb-ring" aria-hidden="true"></span><span class="wb-icon">${PAD}</span><span class="wb-text"><small>New · game mode</small><b>Enter another world</b></span><span class="wb-spark" aria-hidden="true"></span>`;
+  btn.setAttribute('aria-label', 'Try Pluto, my new creation: a free voice assistant for Windows (opens in a new tab)');
+  btn.innerHTML = `<span class="wb-ring" aria-hidden="true"></span><span class="wb-icon">${ORB}</span><span class="wb-text"><small>New · my creation</small><b>Try Pluto</b></span><span class="wb-spark" aria-hidden="true"></span>`;
   document.body.appendChild(btn);
 
   // a hint in the hero too, so nobody misses it
   const avail = document.querySelector('.hero-left .avail');
   if (avail) {
     const chip = document.createElement('a');
-    chip.href = '/city.html';
+    chip.href = PLUTO_URL;
+    chip.target = '_blank';
+    chip.rel = 'noopener';
     chip.className = 'world-chip';
-    chip.innerHTML = `${PAD}<span>Drive through my portfolio in <b>Vedanth's City</b></span><em>→</em>`;
+    chip.innerHTML = `${ORB}<span>Try <b>Pluto</b>, my new creation: an AI voice assistant</span><em>→</em>`;
     avail.after(chip);
   }
-
-  const warp = document.createElement('div');
-  warp.className = 'world-warp';
-  warp.innerHTML = '<div class="ww-tunnel"></div><p><small>Loading</small>Vedanth\'s City</p>';
-  document.body.appendChild(warp);
-
-  const go = (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // new tab: let the browser handle it
-    e.preventDefault();
-    if (reduced) { location.href = '/city.html'; return; }
-    warp.classList.add('on');
-    setTimeout(() => { location.href = '/city.html'; }, 900);
-  };
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href="/city.html"]');
-    if (a) go(e);
-  });
-  // warm the city's files once the visitor shows interest
-  const prefetch = () => {
-    if (document.querySelector('link[data-city]')) return;
-    const l = document.createElement('link');
-    l.rel = 'prefetch'; l.href = '/city.html'; l.dataset.city = '1';
-    document.head.appendChild(l);
-  };
-  btn.addEventListener('pointerenter', prefetch, { once: true });
-  btn.addEventListener('focus', prefetch, { once: true });
-  window.addEventListener('pageshow', () => warp.classList.remove('on')); // back-button from the city
 }

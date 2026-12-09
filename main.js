@@ -19,6 +19,6 @@ if (!location.hash) window.scrollTo(0, 0);
 
 initBackground();
 const sections = initSections(); // renders cards first, so the build sees them
-initPortal(); // "Enter another world": the game mode, Vedanth's City (city.html)
+initPortal(); // "Try Pluto": side tab + hero chip linking to pluto.vedanthraj.dev
 const robot = initRobot({ tick });
 initBuild({ onPageBuilt: (page) => sections.onPageBuilt(page), tick, robot });
